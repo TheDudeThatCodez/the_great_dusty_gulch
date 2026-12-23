@@ -40,9 +40,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .board{display:grid;gap:8px;margin-top:12px}
 .board div{padding:8px 12px;border:2px dashed var(--dim);color:var(--dim)}
 .board div.found{border:2px solid var(--ink);background:#fff8e6;color:var(--ink)}
-.pieces{display:flex;gap:10px;margin:14px 0}
-.pieces span{flex:1;text-align:center;padding:10px 0;border:2px dashed var(--dim);color:var(--dim)}
-.pieces span.got{border:2px solid var(--ink);background:var(--brass);color:var(--ink)}
 .verdict{text-align:center}
 .mug{margin:0 auto 18px;max-width:340px;background:var(--paper2);border:3px double var(--ink);padding:10px;transform:rotate(-1.5deg)}
 .mug img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
@@ -63,7 +60,7 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:30px}
 
 <header>
   <h1>The Great Dusty Gulch Christmas Caper</h1>
-  <p>Christmas Eve. The Town Fund is gone. The law is in three pieces.</p>
+  <p>Christmas Eve. The Town Fund is gone. The law has gone missing.</p>
 </header>
 
 <main>
@@ -71,8 +68,8 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:30px}
   <!-- INTRO -->
   <section class="sheet">
     <h2>A note from the sheriff</h2>
-    <p class="note">Somebody robbed the saloon safe and took the Christmas Fund, every last coin meant for presents, pies, and the town tree. Then they ambushed me and snapped my badge in three. Without it, there ain’t no law in Dusty Gulch and nobody can clear a name.<br><br>Those three posters on the wall are of folks I know are being framed. Find my badge pieces, prove their alibis, and unmask the real varmint before midnight. Make it right, and I’ll deputize the lot of you.<br>— The Sheriff <small>(excuse the penmanship)</small></p>
-    <p>Check the wanted posters and the map on the wall. Three stops, three alibis, three pieces of the badge. Start at the saloon.</p>
+    <p class="note">Somebody robbed the saloon safe and took the Christmas Fund, every last coin meant for presents, pies, and the town tree. Then they ambushed me and locked up my evidence. Without it, there ain’t no law in Dusty Gulch and nobody can clear a name.<br><br>Those three posters on the wall are of folks I know are being framed. Follow the clues, prove their alibis, and unmask the real varmint before midnight. Make it right, and I’ll deputize the lot of you.<br>— The Sheriff <small>(excuse the penmanship)</small></p>
+    <p>Check the wanted posters and the map on the wall. Three stops, three alibis, three telegrams. Start at the saloon.</p>
   </section>
 
   <!-- STATION 1 -->
@@ -92,7 +89,7 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:30px}
   <section class="sheet" id="s2" hidden>
     <h2>11 PM: The Jailhouse</h2>
     <div class="clue"><strong>Clue 1, from the saloon:</strong> A tuft of fur by the table. One card stamped with a muddy paw print. And the dealer swears she “saw nobody.”</div>
-    <p>One of the posters says that suspect was locked in the jailhouse all night. The sheriff’s evidence log would prove it, but it’s in the evidence locker, and the key went missing when the badge broke. You’ve got the pick kit from the saloon.</p>
+    <p>One of the posters says that suspect was locked in the jailhouse all night. The sheriff’s evidence log would prove it, but it’s in the evidence locker, and the key went missing the night of the robbery. You’ve got the pick kit from the saloon.</p>
     <p>The prisoner in the next cell knows a thing or two about locks. Listen to her. When the locker opens, you’ll find a new telegram inside.</p>
     <form class="gate" data-stage="2" autocomplete="off">
       <input aria-label="Telegram code" placeholder="Telegram code" required>
@@ -107,8 +104,8 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:30px}
     <h2>Midnight: The Shooting Range</h2>
     <div class="clue"><strong>Clue 2, from the jailhouse:</strong> Tiny muddy paw prints on the windowsill. The sheriff’s note reads: “Whoever it was, they landed on their feet.” And the prisoner saw a little fella with a tail sneaking by.</div>
     <p>The sheriff never trusted ordinary safes. Behind the jail he built a trick-shot lockbox that opens only when the target cans fall in the right order. Somebody swapped the usual tin cans for empty, licked-clean tuna cans.</p>
-    <p>Your evidence log shows the order. Follow it exactly. The range marshal will hand out eye protection and run the firing line, so do what she says, and nobody shoots until she says so.</p>
-    <p>When the lockbox opens, the last badge piece and a telegram are inside.</p>
+    <p>The sheriff’s note from the locker tells how Pinky worked the range. Shoot the cans in the order she visited them. The range marshal will hand out eye protection and run the firing line, so do what she says, and nobody shoots until she says so.</p>
+    <p>When the lockbox opens, the final telegram is inside.</p>
     <form class="gate" data-stage="3" autocomplete="off">
       <input aria-label="Telegram code" placeholder="Telegram code" required>
       <button>Send telegram</button>
@@ -117,23 +114,18 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:30px}
   </section>
 
   <!-- FINALE -->
-  <section class="sheet" id="s4" hidden>
-    <h2>The badge is whole</h2>
-    <div class="clue"><strong>Clue 3, from the range:</strong> Every tuna can empty. A trail of whisker-shaped footprints leading away.</div>
-    <p>Small. Furry. A tail. Lands on its feet. Loves tuna. Knocks things off tables.</p>
-    <p>Snap the three badge pieces together and set the badge in the slot on the sheriff’s box. When the box sings, press the button.</p>
-    <button class="btn" id="reveal">The badge is in place</button>
-  </section>
   <section class="sheet verdict" id="verdict" hidden>
+    <h2>Case closed</h2>
+    <div class="clue" style="text-align:left"><strong>Clue 3, from the range:</strong> Every tuna can empty. A trail of whisker-shaped footprints leading away.</div>
+    <p>Small. Furry. A tail. Lands on its feet. Loves tuna. Knocks things off tables.</p>
     <figure class="mug"><img src="pinky.jpg" alt="Pinky the cat, caught red-pawed" onerror="this.parentNode.hidden=true"><figcaption>Caught red-pawed</figcaption></figure>
     <h2>The real outlaw: Pinky “The Whisker” McGraw</h2>
-    <p>She knocked the badge off the desk, dragged off the gold, and let the town blame three innocent souls. All for a lifetime supply of tuna.</p>
+    <p>She knocked the evidence off the sheriff’s desk, dragged off the gold, and let the town blame three innocent souls. All for a lifetime supply of tuna.</p>
     <p class="note" style="text-align:left">The Christmas Fund is hidden at the spot marked <strong>X?</strong> on the map. Go find it. Charges against all three suspects are hereby dropped, and you are officially deputized.</p>
   </section>
 
   <section class="sheet">
     <h2>Evidence board</h2>
-    <div class="pieces" id="pieces"><span>Piece 1</span><span>Piece 2</span><span>Piece 3</span></div>
     <div class="board" id="board">
       <div>Clue 1: unknown</div><div>Clue 2: unknown</div><div>Clue 3: unknown</div>
     </div>
@@ -177,16 +169,13 @@ const norm = s => s.toUpperCase().replace(/[^A-Z0-9]/g,"");
 function render(){
   $("#s2").hidden = stage < 1; $("#s2-locked").hidden = stage >= 1;
   $("#s3").hidden = stage < 2; $("#s3-locked").hidden = stage >= 2;
-  $("#s4").hidden = stage < 3;
-  $("#verdict").hidden = !(stage >= 3 && revealed);
-  $("#reveal").hidden = revealed;
+  $("#verdict").hidden = stage < 3;
   // lock gates that are already solved
   $$(".gate").forEach(g => {
     const done = stage >= +g.dataset.stage;
     $("input", g).disabled = done; $("button", g).disabled = done;
     if(done){ $("input", g).value = ""; $("input", g).placeholder = "Telegram delivered"; $(".msg", g.parentNode).textContent = ""; }
   });
-  $$("#pieces span").forEach((s,i) => s.classList.toggle("got", i < stage));
   const b = $$("#board div");
   b.forEach((d,i) => {
     const found = i < stage;
@@ -208,7 +197,7 @@ function advance(to){
   } else { render(); target(to); }
 }
 function target(n){
-  const id = n >= 3 ? "#s4" : n === 2 ? "#s3" : "#s2";
+  const id = n >= 3 ? "#verdict" : n === 2 ? "#s3" : "#s2";
   const el = $(id); if(el && !el.hidden) el.scrollIntoView({block:"start"});
 }
 
@@ -225,8 +214,6 @@ $$(".gate").forEach(form => {
     }
   });
 });
-
-$("#reveal").addEventListener("click", () => { revealed = true; save(); render(); $("#verdict").scrollIntoView({block:"start"}); });
 
 // host controls: ?skip=0..3 jumps ahead, ?reset=1 starts over
 load();
