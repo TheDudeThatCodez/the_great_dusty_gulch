@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:30px}
   <section class="sheet locked" id="s2-locked"><h2>11 PM: The Jailhouse</h2><p>Locked. Clear the saloon first.</p></section>
   <section class="sheet" id="s2" hidden>
     <h2>11 PM: The Jailhouse</h2>
-    <div class="clue"><strong>Clue 1, from the saloon:</strong> A tuft of fur by the table. One card stamped with a muddy paw print. And the dealer swears she “saw nobody.”</div>
+    <div class="clue"><strong>Clue 1, from the saloon:</strong> A tuft of fur by the table. Cards knocked clean off it, as if something small had batted them. And the dealer swears she “saw nobody.”</div>
     <p>One of the posters says that suspect was locked in the jailhouse all night. The sheriff’s evidence log would prove it, but it’s in the evidence locker, and the key went missing the night of the robbery. You’ve got the pick kit from the saloon.</p>
     <p>The prisoner in the next cell knows a thing or two about locks. Listen to her. When the locker opens, you’ll find a new telegram inside.</p>
     <form class="gate" data-stage="2" autocomplete="off">
@@ -104,7 +104,7 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:30px}
     <h2>Midnight: The Shooting Range</h2>
     <div class="clue"><strong>Clue 2, from the jailhouse:</strong> Tiny muddy paw prints on the windowsill. The sheriff’s note reads: “Whoever it was, they landed on their feet.” And the prisoner saw a little fella with a tail sneaking by.</div>
     <p>The sheriff never trusted ordinary safes. Behind the jail he built a trick-shot lockbox that opens only when the target cans fall in the right order. Somebody swapped the usual tin cans for empty, licked-clean tuna cans.</p>
-    <p>The sheriff’s note from the locker tells how Pinky worked the range. Shoot the cans in the order she visited them. The range marshal will hand out eye protection and run the firing line, so do what she says, and nobody shoots until she says so.</p>
+    <p>The sheriff’s note from the locker tells how the varmint worked the range. Shoot the cans in the order the varmint visited them. The range marshal will hand out eye protection and run the firing line, so do what she says, and nobody shoots until she says so.</p>
     <p>When the lockbox opens, the final telegram is inside.</p>
     <form class="gate" data-stage="3" autocomplete="off">
       <input aria-label="Telegram code" placeholder="Telegram code" required>
@@ -180,7 +180,7 @@ function render(){
   b.forEach((d,i) => {
     const found = i < stage;
     d.classList.toggle("found", found);
-    d.textContent = found ? ["Clue 1: fur tuft, paw-printed card, “saw nobody”",
+    d.textContent = found ? ["Clue 1: fur tuft, cards batted off the table, “saw nobody”",
       "Clue 2: tiny paw prints, “landed on their feet,” a tail",
       "Clue 3: tuna gone, whisker-shaped footprints"][i] : "Clue " + (i+1) + ": unknown";
   });
